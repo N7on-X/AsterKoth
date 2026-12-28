@@ -1,0 +1,455 @@
+# Deutsch. Farben und Formatierung mit MiniMessage: https://docs.papermc.io/adventure/minimessage/format
+# <Wörter in spitzen Klammern> füllt das Plugin aus. Neu laden mit /koth reload
+
+prefix: "<gradient:#ff6b6b:#ffa500><bold>KOTH</bold></gradient> <dark_gray>»</dark_gray> "
+
+status:
+  nobody: "<gray>Niemand"
+  contested: "<red>Umkämpft"
+
+event:
+  start: "<green>Das KOTH <gold><arena></gold> hat begonnen! Auf zum Hügel!"
+  stop: "<red>Das KOTH <gold><arena></gold> wurde gestoppt."
+  expired: "<red>Die Zeit für das KOTH <gold><arena></gold> ist abgelaufen. Niemand hat gewonnen."
+  paused: "<yellow>Das KOTH <gold><arena></gold> ist pausiert."
+  resumed: "<green>Das KOTH <gold><arena></gold> geht weiter!"
+  capture-start: "<green><player></green> <gray>erobert <gold><arena></gold>!"
+  capture-lost: "<red>Du hast den Hügel verlassen, dein Zähler für <gold><arena></gold> wurde zurückgesetzt."
+  contested: "<yellow><gold><arena></gold> ist umkämpft!"
+  win: "<gold><bold>★</bold></gold> <green><player></green> <gray>hat das KOTH <gold><arena></gold> gewonnen!"
+
+title:
+  start:
+    title: "<gold><bold>KOTH"
+    subtitle: "<gray><arena> ist eröffnet!"
+  win:
+    title: "<green><bold>SIEG!"
+    subtitle: "<gray>Du hast <arena> gewonnen!"
+  contested:
+    title: "<red><bold>UMKÄMPFT"
+    subtitle: "<gray>Räume den Hügel, um weiterzuzählen"
+
+boss-bar:
+  idle: "<gold><arena></gold> <dark_gray>|</dark_gray> <gray>Niemand erobert"
+  capturing: "<gold><arena></gold> <dark_gray>|</dark_gray> <green><player></green> <gray>(<time>)"
+  contested: "<gold><arena></gold> <dark_gray>|</dark_gray> <red>Umkämpft! <gray>(<time>)"
+
+action-bar:
+  capturing: "<green>Du eroberst <gold><arena></gold>: <white><time>"
+  teammate: "<green><player></green> <gray>erobert: <white><time>"
+
+scoreboard:
+  title: "<gradient:#ff6b6b:#ffa500><bold>KOTH</bold></gradient>"
+  active:
+    - ""
+    - "<gray>Arena: <gold><arena>"
+    - "<gray>Erobert von: <yellow><capturer>"
+    - "<gray>Zähler: <green><time>"
+    - ""
+  idle:
+    - ""
+    - "<gray>Gerade kein KOTH"
+    - ""
+
+hologram:
+  - "<gradient:#ff6b6b:#ffa500><bold><arena></bold></gradient>"
+  - "<yellow><capturer>"
+  - "<white><time>"
+
+leaderboard:
+  title: "<gradient:#ff6b6b:#ffa500><bold>MEISTE KOTH-SIEGE</bold></gradient> <gray>(<period>)"
+  line: "<gold>#<rank></gold> <white><player></white> <dark_gray>-</dark_gray> <green><wins>"
+  empty: "<gray>Noch keine Siege"
+  daily: "heute"
+  weekly: "diese Woche"
+  total: "insgesamt"
+  placed: "<green>Bestenliste hier platziert."
+  removed: "<green>Bestenliste entfernt."
+  not-placed: "<red>Diese Bestenliste wurde nicht platziert."
+
+stats:
+  - "<gold><bold>Deine KOTH-Siege"
+  - " <gray>Heute: <white><daily>"
+  - " <gray>Diese Woche: <white><weekly>"
+  - " <gray>Insgesamt: <white><total>"
+
+next:
+  scheduled: "<gold><arena></gold> <green>beginnt in <aqua><time></aqua>."
+  none: "<gray>Nichts geplant."
+
+day:
+  daily: "Jeden Tag"
+  monday: "Montag"
+  tuesday: "Dienstag"
+  wednesday: "Mittwoch"
+  thursday: "Donnerstag"
+  friday: "Freitag"
+  saturday: "Samstag"
+  sunday: "Sonntag"
+
+help:
+  player:
+    - "<gold><bold>KOTH-Befehle"
+    - " <gold>/koth</gold> <gray>Menü öffnen"
+    - " <gold>/koth next [arena]</gold> <gray>Wann das nächste KOTH beginnt"
+    - " <gold>/koth stats</gold> <gray>Deine Siege"
+    - " <gold>/koth top [daily|weekly|total]</gold> <gray>Bestenliste"
+  admin:
+    - "<gold><bold>Admin-Befehle"
+    - " <gold>/koth admin</gold> <gray>Alles im Menü bearbeiten"
+    - " <gold>/koth wand</gold> <gray>Auswahlstab erhalten"
+    - " <gold>/koth create [name]</gold> <gray>Arena aus deiner Auswahl erstellen"
+    - " <gold>/koth create [name] worldguard [region]</gold> <gray>Aus einer WorldGuard-Region erstellen"
+    - " <gold>/koth start|stop|pause|resume|delete [arena]"
+    - " <gold>/koth set time|score|grace|duration|mode|name|region|hologram [arena] ..."
+    - " <gold>/koth reward add|remove|clear|list [arena] ..."
+    - " <gold>/koth schedule add [day] [arena] [time]</gold> <dark_gray>|</dark_gray> <gold>remove|list"
+    - " <gold>/koth leaderboard place|remove [daily|weekly|total]"
+    - " <gold>/koth webhook test</gold> <gray>Testnachricht an Discord senden"
+    - " <gold>/koth list</gold> <dark_gray>|</dark_gray> <gold>/koth reload"
+
+wand:
+  name: "<gold><bold>KOTH-Stab"
+  lore:
+    - "<gray>Linksklick auf einen Block: Ecke 1"
+    - "<gray>Rechtsklick auf einen Block: Ecke 2"
+
+admin:
+  wand-given: "<green>Klicke mit dem Stab auf zwei gegenüberliegende Ecken des Hügels. <gray>Linksklick für Ecke 1, Rechtsklick für Ecke 2. Den Boden anzuklicken reicht."
+  position-set: "<green>Ecke <gold><pos></gold> gesetzt bei <aqua><x>, <y>, <z></aqua>."
+  selection-incomplete: "<red>Wähle zuerst mit <gold>/koth wand</gold> zwei Ecken in derselben Welt aus."
+  players-only: "<red>Nur Spieler können diesen Befehl nutzen."
+  invalid-choice: "<red>Wähle eine Option: <choices>"
+  arena-created: "<green>Arena <gold><arena></gold> erstellt. Bearbeite sie mit <gold>/koth admin</gold>."
+  arena-deleted: "<green>Arena <gold><arena></gold> gelöscht."
+  arena-exists: "<red>Es gibt bereits eine Arena namens <gold><arena></gold>."
+  arena-not-found: "<red>Es gibt keine Arena namens <gold><arena></gold>."
+  invalid-name: "<red>Namen dürfen a-z, 0-9, _ und - enthalten, höchstens 32 Zeichen, und nicht \"random\" lauten."
+  invalid-number: "<red>Gib eine ganze Zahl von <min> bis <max> ein."
+  invalid-money: "<red>Gib einen Betrag über 0 ein, zum Beispiel 500 oder 49.99."
+  already-running: "<red><gold><arena></gold> läuft bereits."
+  not-running: "<red><gold><arena></gold> läuft nicht."
+  not-paused: "<red><gold><arena></gold> ist nicht pausiert."
+  done-start: "<green><gold><arena></gold> gestartet."
+  done-stop: "<green><gold><arena></gold> gestoppt."
+  done-pause: "<green><gold><arena></gold> pausiert."
+  done-resume: "<green><gold><arena></gold> fortgesetzt."
+  setting-changed: "<gold><arena></gold> <green><property> ist jetzt <white><value></white>."
+  region-updated: "<green>Die Zone von <gold><arena></gold> entspricht jetzt deiner Auswahl."
+  hologram-moved: "<green>Das Hologramm schwebt jetzt an der gewählten Stelle."
+  hologram-reset: "<green>Das Hologramm ist wieder über der Mitte des Hügels."
+  wrong-world: "<red>Das Hologramm muss in der Welt der Arena sein."
+  worldguard-missing: "<red>WorldGuard ist nicht installiert."
+  worldguard-no-region: "<red>Diese Welt hat keine WorldGuard-Region mit diesem Namen und einer Form."
+  webhook-sending: "<gray>Sende eine Testnachricht an Discord..."
+  webhook-ok: "<green>Gesendet! Schau in deinen Discord-Kanal."
+  webhook-failed: "<red>Nicht gesendet: <error>"
+  reloaded: "<green>Neu geladen. Laufende KOTHs wurden beendet."
+  reload-failed: "<red>Eine Datei enthält einen Fehler, daher gelten ihre alten Werte weiter. Siehe Konsole."
+  list-title: "<gold><bold>Arenen</bold></gold> <gray>(<count>)"
+  list-line: " <gold><id></gold> <state> <dark_gray>|</dark_gray> <mode>"
+
+reward:
+  added: "<green>Hinzugefügt: <white><reward></white> <gray>(<chance>%)"
+  removed: "<green>Entfernt: <white><reward></white>."
+  cleared: "<green>Alle Belohnungen von <gold><arena></gold> entfernt."
+  invalid: "<red>Nutze ITEM:diamond:3, ECONOMY:500 oder einen Befehl wie give %player% diamond 3. Stelle eine Chance voran: 25%|ITEM:diamond:3"
+  unknown-number: "<red>Es gibt keine Belohnung mit dieser Nummer."
+  list-title: "<gold><bold>Belohnungen von <arena></bold></gold> <gray>(<count>)"
+  list-line: " <gray><number>.</gray> <white><reward></white> <gray>(<chance>%)"
+
+schedule:
+  added: "<green><gold><arena></gold> geplant: <white><day>, <clock></white>."
+  removed: "<green>Aus dem Zeitplan entfernt."
+  invalid: "<red>Nutze einen englischen Tag (oder daily), eine Arena und eine 24-Stunden-Zeit, z. B.: saturday castle 18:30"
+  unknown-number: "<red>Es gibt keinen Eintrag mit dieser Nummer."
+  list-title: "<gold><bold>Zeitplan</bold></gold> <gray>(<count>, <timezone>)"
+  list-line: " <gray><number>.</gray> <gold><arena></gold> <white><day>, <clock>"
+
+prompt:
+  how-to-cancel: "<gray>Schreibe <white>cancel</white>, um zurückzugehen."
+  timeout: "<gray>Du hast zu lange gebraucht, es wurde nichts geändert."
+  arena-id: "<yellow>Schreibe einen Namen für die neue Arena in den Chat."
+  display-name: "<yellow>Schreibe den neuen Anzeigenamen in den Chat. <gray>MiniMessage-Farben funktionieren, z. B. \\<red>Burg."
+  number: "<yellow>Schreibe den neuen Wert in den Chat."
+  command: "<yellow>Schreibe den Befehl, der bei einem Sieg ausgeführt wird. <gray>%player% ist der Gewinner, %arena% die Arena."
+  money: "<yellow>Schreibe den Geldbetrag in den Chat."
+
+discord:
+  test: "Es funktioniert! KOTH-Neuigkeiten erscheinen hier."
+  random: "Zufälliges"
+  stopped: "Von einem Admin gestoppt."
+  expired: "Die Zeit ist abgelaufen."
+
+gui:
+  "off": "Aus"
+  state:
+    idle: "<gray>Läuft nicht"
+    active: "<green>Läuft"
+    paused: "<yellow>Pausiert"
+  mode:
+    capture: "<aqua>Drinbleiben"
+    score: "<light_purple>Punkte"
+  back:
+    name: "<yellow>Zurück"
+    lore: []
+  previous:
+    name: "<yellow>Vorherige Seite"
+    lore: ["<gray>Seite <page> von <pages>"]
+  next:
+    name: "<yellow>Nächste Seite"
+    lore: ["<gray>Seite <page> von <pages>"]
+  confirm:
+    "yes":
+      name: "<red><bold>Ja, löschen"
+      lore: ["<gray>Das kann nicht rückgängig gemacht werden."]
+    "no":
+      name: "<green><bold>Nein, behalten"
+      lore: []
+
+  main:
+    title: "<dark_gray>King of the Hill"
+    live:
+      name: "<green><bold><arena>"
+      lore:
+        - "<green>Läuft gerade!"
+        - "<gray>Erobert von: <yellow><capturer>"
+        - "<gray>Zähler: <white><time>"
+        - "<gray>Ort: <white><x>, <y>, <z> <gray>(<world>)"
+        - ""
+        - "<yellow>Klicke, um Belohnungen zu sehen"
+    paused:
+      name: "<yellow><bold><arena>"
+      lore:
+        - "<yellow>Pausiert"
+        - "<gray>Ort: <white><x>, <y>, <z> <gray>(<world>)"
+        - ""
+        - "<yellow>Klicke, um Belohnungen zu sehen"
+    upcoming:
+      name: "<gold><bold><arena>"
+      lore:
+        - "<gray>Beginnt in <aqua><next>"
+        - "<gray>Ort: <white><x>, <y>, <z> <gray>(<world>)"
+        - ""
+        - "<yellow>Klicke, um Belohnungen zu sehen"
+    unscheduled:
+      name: "<white><bold><arena>"
+      lore:
+        - "<gray>Nicht geplant"
+        - "<gray>Ort: <white><x>, <y>, <z> <gray>(<world>)"
+        - ""
+        - "<yellow>Klicke, um Belohnungen zu sehen"
+    random:
+      name: "<light_purple><bold>Zufälliges KOTH"
+      lore:
+        - "<gray>Beginnt in <aqua><time>"
+        - "<gray>Die Arena ist eine Überraschung!"
+    empty:
+      name: "<gray>Es gibt noch keine KOTHs"
+      lore: []
+    leaderboard:
+      name: "<gold><bold>Bestenliste"
+      lore: ["<gray>Sieh, wer am häufigsten gewinnt"]
+    stats:
+      name: "<gold><bold>Deine Siege"
+      lore:
+        - "<gray>Heute: <white><daily>"
+        - "<gray>Diese Woche: <white><weekly>"
+        - "<gray>Insgesamt: <white><total>"
+    admin:
+      name: "<red><bold>Admin"
+      lore: ["<gray>Arenen, Belohnungen und Zeitplan bearbeiten"]
+
+  leaderboard:
+    title: "<dark_gray>KOTH-Bestenliste"
+    entry:
+      name: "<gold>#<rank> <white><player>"
+      lore: ["<gray>Siege: <green><wins>"]
+    empty:
+      name: "<gray>Noch keine Siege"
+      lore: []
+    daily:
+      name: "<yellow>Heute"
+      lore: []
+    weekly:
+      name: "<yellow>Diese Woche"
+      lore: []
+    total:
+      name: "<yellow>Insgesamt"
+      lore: []
+
+  preview:
+    title: "<dark_gray>Belohnungen: <arena>"
+    empty:
+      name: "<gray>Keine Belohnungen"
+      lore: []
+
+  admin:
+    title: "<dark_gray>KOTH-Verwaltung"
+    arena:
+      name: "<gold><bold><id>"
+      lore:
+        - "<gray>Name: <white><arena>"
+        - "<gray>Status: <state>"
+        - "<gray>Sieg durch: <mode>"
+        - "<gray>Belohnungen: <white><rewards>"
+        - ""
+        - "<yellow>Klicke zum Bearbeiten"
+    wand:
+      name: "<gold>Stab erhalten"
+      lore: ["<gray>Wähle die zwei Ecken eines Hügels"]
+    create:
+      name: "<green><bold>Arena erstellen"
+      lore: ["<gray>Nutzt deine Auswahl mit dem Stab"]
+    schedule:
+      name: "<aqua><bold>Zeitplan"
+      lore: ["<gray>KOTHs automatisch starten"]
+    webhook:
+      name: "<blue><bold>Discord-Webhook testen"
+      lore: ["<gray>Richte ihn zuerst in config.yml ein"]
+    reload:
+      name: "<yellow>Dateien neu laden"
+      lore: ["<red>Beendet laufende KOTHs"]
+
+  arena:
+    title: "<dark_gray>Arena: <id>"
+    delete-title: "<dark_red><id> löschen?"
+    info:
+      name: "<gold><bold><arena>"
+      lore:
+        - "<gray>Status: <state>"
+        - "<gray>Erobert von: <yellow><capturer>"
+        - "<gray>Mitte: <white><x>, <y>, <z> <gray>(<world>)"
+    start:
+      name: "<green><bold>Starten"
+      lore: []
+    stop:
+      name: "<red><bold>Stoppen"
+      lore: ["<gray>Beendet es ohne Gewinner"]
+    pause:
+      name: "<yellow>Pausieren"
+      lore: ["<gray>Friert ein laufendes KOTH ein"]
+    resume:
+      name: "<green>Fortsetzen"
+      lore: []
+    rewards:
+      name: "<gold><bold>Belohnungen"
+      lore: ["<gray>Anzahl: <white><rewards>"]
+    rename:
+      name: "<yellow>Anzeigename"
+      lore: ["<gray>Jetzt: <white><arena>"]
+    teleport:
+      name: "<aqua>Dorthin teleportieren"
+      lore: []
+    delete:
+      name: "<red>Arena löschen"
+      lore: []
+    capture-time:
+      name: "<yellow>Eroberungszeit: <white><capture-time>"
+      lore:
+        - "<gray>Wie lange ein Spieler drinbleiben muss"
+        - ""
+        - "<gray>Links-/Rechtsklick: +10s / -10s"
+        - "<gray>Mit Shift: +1m / -1m"
+        - "<gray>Wegwerf-Taste: Sekunden eingeben"
+    mode:
+      name: "<yellow>Sieg durch: <mode>"
+      lore:
+        - "<gray>Drinbleiben: Hügel halten, ohne ihn zu verlassen"
+        - "<gray>Punkte: einer pro Sekunde, bleiben beim Verlassen"
+        - ""
+        - "<gray>Klicke zum Wechseln"
+    max-score:
+      name: "<yellow>Punkte zum Sieg: <white><max-score>"
+      lore:
+        - "<gray>Nur bei Sieg durch Punkte"
+        - ""
+        - "<gray>Links-/Rechtsklick: +10 / -10"
+        - "<gray>Mit Shift: +100 / -100"
+        - "<gray>Wegwerf-Taste: Zahl eingeben"
+    grace:
+      name: "<yellow>Schonfrist: <white><grace>"
+      lore:
+        - "<gray>Wie lange ein Spieler draußen sein darf,"
+        - "<gray>bevor der Zähler zurückgesetzt wird"
+        - ""
+        - "<gray>Links-/Rechtsklick: +1s / -1s"
+        - "<gray>Mit Shift: +5s / -5s"
+        - "<gray>Wegwerf-Taste: Sekunden eingeben"
+    duration:
+      name: "<yellow>Zeitlimit: <white><duration>"
+      lore:
+        - "<gray>Beendet das KOTH ohne Gewinner"
+        - ""
+        - "<gray>Links-/Rechtsklick: +1m / -1m"
+        - "<gray>Mit Shift: +10m / -10m"
+        - "<gray>Wegwerf-Taste: Sekunden eingeben"
+    hologram:
+      name: "<yellow>Hologramm"
+      lore:
+        - "<gray>Linksklick: zu dir bewegen"
+        - "<gray>Rechtsklick: zurück über den Hügel"
+    region:
+      name: "<yellow>Zone ändern"
+      lore: ["<gray>Klicke, um deine Auswahl zu nutzen"]
+
+  rewards:
+    title: "<dark_gray>Belohnungen: <id>"
+    money: "<gold><amount>"
+    command: "<yellow><command>"
+    command-hidden: "<light_purple>Besondere Belohnung"
+    chance: "<gray>Chance: <green><chance>%"
+    edit-lore:
+      - ""
+      - "<gray>Links-/Rechtsklick: +10% / -10%"
+      - "<gray>Mit Shift: +1% / -1%"
+      - "<red>Wegwerf-Taste: entfernen"
+    help:
+      name: "<gold><bold>Gegenstände hinzufügen"
+      lore:
+        - "<gray>Shift-klicke einen Gegenstand im Inventar"
+        - "<gray>oder ziehe ihn in dieses Menü."
+        - "<gray>Du behältst deinen Gegenstand."
+        - ""
+        - "<gray>Jede Belohnung wird einzeln ausgelost."
+    add-command:
+      name: "<green>Befehl hinzufügen"
+      lore: ["<gray>Wird von der Konsole ausgeführt"]
+    add-money:
+      name: "<green>Geld hinzufügen"
+      lore: ["<gray>Benötigt Vault und ein Economy-Plugin"]
+
+  schedule:
+    title: "<dark_gray>KOTH-Zeitplan"
+    entry:
+      name: "<gold><bold><arena>"
+      lore:
+        - "<white><day>, <clock>"
+        - "<gray>Beginnt in <aqua><time>"
+        - ""
+        - "<red>Shift-Rechtsklick zum Entfernen"
+    add:
+      name: "<green><bold>Startzeit hinzufügen"
+      lore: []
+
+  schedule-add:
+    title: "<dark_gray>Startzeit hinzufügen"
+    day:
+      name: "<yellow>Tag: <white><day>"
+      lore: ["<gray>Links-/Rechtsklick zum Ändern"]
+    hour:
+      name: "<yellow>Uhrzeit: <white><clock>"
+      lore:
+        - "<gray>Links-/Rechtsklick: Stunde ändern"
+        - "<gray>Zeitzone: <timezone>"
+    minute:
+      name: "<yellow>Uhrzeit: <white><clock>"
+      lore:
+        - "<gray>Links-/Rechtsklick: +5 / -5 Minuten"
+        - "<gray>Mit Shift: +1 / -1 Minute"
+    arena:
+      name: "<yellow>Arena: <white><arena>"
+      lore: ["<gray>Links-/Rechtsklick zum Ändern"]
+    save:
+      name: "<green><bold>Speichern"
+      lore: ["<gray><arena>: <white><day>, <clock>"]

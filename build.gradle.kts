@@ -13,50 +13,44 @@ java {
 }
 
 repositories {
+    mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
-    maven("https://storehouse.okaeri.eu/repository/maven-public/")
-    maven("https://jitpack.io")
-    maven("https://repo.extendedclip.com/releases/")
-    maven("https://repo.codemc.io/repository/maven-public/")
+    maven("https://jitpack.io") {
+        content { includeGroup("com.github.MilkBowl") }
+    }
+    maven("https://repo.extendedclip.com/releases/") {
+        content { includeGroup("me.clip") }
+    }
 }
 
 dependencies {
-    // Paper API
+    // Compiled against the oldest API we rely on so newer servers keep working.
     compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnly("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
+    compileOnly("me.clip:placeholderapi:2.11.6") { isTransitive = false }
 
-    // Okaeri Configs
-    implementation("eu.okaeri:okaeri-configs-yaml-snakeyaml:5.0.5")
-    implementation("eu.okaeri:okaeri-configs-serdes-commons:5.0.5")
+    implementation("com.zaxxer:HikariCP:6.3.3")
+    implementation("fr.mrmicky:fastboard:2.2.2")
 
-    // Database
-    implementation("com.zaxxer:HikariCP:6.2.1")
-
-    // Hooks (compile-only)
-    compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
-    compileOnly("me.clip:placeholderapi:2.11.6")
-
-    // FastBoard (compile and shadow)
-    implementation("fr.mrmicky:fastboard:2.1.5")
-
-    // bStats (compile and shadow)
-    implementation("org.bstats:bstats-bukkit:3.1.0")
-
-    // Commands (Cloud V2)
-    implementation("org.incendo:cloud-paper:2.0.0-beta.15")
-    implementation("org.incendo:cloud-minecraft-extras:2.0.0-beta.15")
+    testImplementation("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks {
     shadowJar {
         archiveClassifier.set("")
-        relocate("eu.okaeri", "dev.velmax.velkoth.libs.okaeri")
-        relocate("com.zaxxer.hikari", "dev.velmax.velkoth.libs.hikari")
-        relocate("org.yaml.snakeyaml", "dev.velmax.velkoth.libs.snakeyaml")
-        relocate("dev.dejvokep.boostedyaml", "dev.velmax.velkoth.libs.boostedyaml")
-        relocate("org.incendo.cloud", "dev.velmax.velkoth.libs.cloud")
-        relocate("fr.mrmicky.fastboard", "dev.velmax.velkoth.libs.fastboard")
-        relocate("org.bstats", "dev.velmax.velkoth.libs.bstats")
-        minimize()
+        val libs = "io.github.n7onx.asterkoth.libs"
+        relocate("com.zaxxer.hikari", "$libs.hikari")
+        relocate("fr.mrmicky.fastboard", "$libs.fastboard")
+        // Paper already ships slf4j.
+        exclude("org/slf4j/**")
+        mergeServiceFiles()
+    }
+
+    // The plain jar has no libraries in it and would only confuse people.
+    jar {
+        enabled = false
     }
 
     processResources {
@@ -74,8 +68,12 @@ tasks {
         dependsOn(shadowJar)
     }
 
+    test {
+        useJUnitPlatform()
+    }
+
     compileJava {
         options.encoding = "UTF-8"
-        options.compilerArgs.addAll(listOf("-parameters"))
+        options.compilerArgs.addAll(listOf("-parameters", "-Xlint:deprecation"))
     }
 }
