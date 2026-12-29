@@ -1,0 +1,143 @@
+# AsterKoth main configuration. Reload with /akoth reload
+# (database changes need a server restart).
+
+# Language file to use from the lang folder: en, es, de, or your own copy.
+language: en
+
+auto-update:
+  # Download new versions from github.com/N7on-X/AsterKoth. They are installed at the next restart.
+  enabled: true
+  # Minutes between checks, at least 10.
+  check-minutes: 30
+
+database:
+  # SQLITE needs no setup. MYSQL lets several servers share one leaderboard.
+  type: SQLITE
+  host: localhost
+  port: 3306
+  name: asterkoth
+  username: root
+  password: ""
+  pool-size: 5
+
+# Used when a new arena is created. Edit existing arenas in-game with /akoth admin.
+capture-defaults:
+  # Seconds a player must stay inside the region to win.
+  capture-time: 120
+  # Seconds a player may be outside before the count resets. 0 = resets the moment they leave.
+  grace-period: 0
+  # CAPTURE: stay inside for the full time. SCORE: first to max-score points wins.
+  mode: CAPTURE
+  max-score: 300
+  # End the KOTH with no winner after this many seconds. 0 = no limit.
+  max-duration: 0
+
+capture:
+  # Pause the count while enemies are inside together.
+  contest-enabled: true
+  # If the capturing player leaves, let a teammate inside carry on their count.
+  team-shared-timer: false
+  # Who gets rewards and the win: WINNER, or TEAM for all their online teammates.
+  reward-target: WINNER
+
+display:
+  boss-bar: true
+  action-bar: true
+  titles: true
+  sounds: true
+  center-particles: true
+  scoreboard: true
+  # Also show the scoreboard when nothing is running.
+  idle-scoreboard: false
+  # Hide other scoreboards (such as TAB) during a KOTH.
+  override-other-scoreboards: true
+  hologram: true
+  # Height above the hill center, unless the arena has its own hologram location.
+  hologram-y-offset: 3.0
+
+capture-effects:
+  # Coloured outline of the zone, drawn at each viewer's height.
+  zone-border:
+    enabled: true
+    # Blocks from the hill at which players start to see it.
+    view-distance: 48
+    # Lower = more particles.
+    spacing: 0.75
+    max-particles: 200
+    idle-color: "#ffffff"
+    capturing-color: "#55ff55"
+    contested-color: "#ff5555"
+  # Outline the capturing player through walls.
+  glowing: true
+  # Given to the capturing player while they hold the hill. Format EFFECT:level. [] = none.
+  potion-effects:
+    - "SPEED:1"
+
+# Console commands for every arena. Each arena can add its own in arenas.yml.
+# Placeholders: %arena% %arena_id% %player% %team% (player and team are empty when nobody applies)
+commands:
+  # The KOTH starts.
+  start: []
+  # Someone begins capturing.
+  capture: []
+  # Someone wins.
+  win: []
+  # The KOTH ends, with or without a winner.
+  end: []
+
+# Timezone for the schedule and for daily/weekly leaderboard resets, e.g. Europe/Paris
+timezone: UTC
+
+leaderboard:
+  # Players shown in the menu and on holograms.
+  size: 10
+  # Seconds between refreshes. Wins also refresh it straight away.
+  refresh-seconds: 60
+
+discord:
+  enabled: false
+  # Discord: channel settings > Integrations > Webhooks > New Webhook > Copy URL.
+  # Keep it secret: anyone with the URL can post to your channel.
+  webhook-url: ""
+  username: AsterKoth
+  avatar-url: ""
+  # Minutes before a scheduled KOTH to post the "upcoming" message.
+  upcoming-minutes: [15]
+  # Placeholders for every message: %arena% %arena_id% %world% %x% %y% %z%
+  # role-id: a Discord role to ping, or empty for none.
+  messages:
+    start:
+      enabled: true
+      role-id: ""
+      title: "👑 %arena% KOTH has started!"
+      description: "Get to the hill at **%x%, %y%, %z%** (%world%)."
+      color: "#55ff55"
+      thumbnail: ""
+      footer: ""
+    # Extra: %player% %uuid% %team% %time%
+    winner:
+      enabled: true
+      role-id: ""
+      title: "🏆 %player% won the %arena% KOTH!"
+      description: "**Team:** %team%\n**Capture time:** %time%"
+      color: "#ffaa00"
+      thumbnail: "https://mc-heads.net/avatar/%uuid%/128"
+      footer: ""
+    # Stopped by an admin, or ran out of time. Extra: %reason%
+    end:
+      enabled: true
+      role-id: ""
+      title: "%arena% KOTH ended with no winner"
+      description: "%reason%"
+      color: "#ff5555"
+      thumbnail: ""
+      footer: ""
+    # Extra: %minutes% %timestamp% (Unix time, shown in each reader's own timezone)
+    upcoming:
+      enabled: true
+      role-id: ""
+      title: "⏰ %arena% KOTH starts soon"
+      description: "Starting <t:%timestamp%:R>, at <t:%timestamp%:t>."
+      color: "#55aaff"
+      thumbnail: ""
+      footer: ""

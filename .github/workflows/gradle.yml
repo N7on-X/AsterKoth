@@ -1,4 +1,4 @@
-name: Build VelKoth
+name: Build AsterKoth
 
 on:
   push:
@@ -30,20 +30,28 @@ jobs:
 
       - name: Build
         run: ./gradlew build
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+
+      - name: Read version
+        id: version
+        run: echo "name=$(basename build/libs/*.jar .jar | sed 's/^AsterKoth-//')" >> "$GITHUB_OUTPUT"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v5
         with:
-          name: VelKoth-dev-${{ github.run_number }}
+          name: AsterKoth-dev-${{ github.run_number }}
           path: build/libs/*.jar
 
-      - name: Create Dev Release
+      # Servers with auto-update enabled install the latest release.
+      - name: Create Release
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: dev-${{ github.run_number }}
-          name: Dev Build ${{ github.run_number }}
-          prerelease: true
+          tag_name: ${{ steps.version.outputs.name }}
+          name: AsterKoth ${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
