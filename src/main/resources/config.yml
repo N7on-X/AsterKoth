@@ -1,4 +1,4 @@
-# AsterKoth main configuration. Reload with /koth reload
+# AsterKoth main configuration. Reload with /akoth reload
 # (database changes need a server restart).
 
 # Language file to use from the lang folder: en, es, de, or your own copy.
@@ -14,7 +14,7 @@ database:
   password: ""
   pool-size: 5
 
-# Used when a new arena is created. Edit existing arenas in-game with /koth admin.
+# Used when a new arena is created. Edit existing arenas in-game with /akoth admin.
 capture-defaults:
   # Seconds a player must stay inside the region to win.
   capture-time: 120

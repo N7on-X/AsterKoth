@@ -49,7 +49,7 @@ import java.util.function.Predicate;
 import java.util.logging.Level;
 
 /**
- * The /koth command, built with Paper's Brigadier API so players get suggestions as they type.
+ * The /akoth command (also /koth, unless another plugin has it), built with Paper's Brigadier API so players get suggestions as they type.
  */
 public final class KothCommand {
 
@@ -60,13 +60,13 @@ public final class KothCommand {
 
     public KothCommand(AsterKothPlugin plugin) {
         this.plugin = plugin;
-        var root = literal("koth").requires(source -> source.getSender().hasPermission("asterkoth.use"));
+        var root = literal("akoth").requires(source -> source.getSender().hasPermission("asterkoth.use"));
         addPlayerCommands(root);
         addArenaCommands(root);
         root.then(settings()).then(rewards()).then(schedule()).then(leaderboard());
         var command = root.build();
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
-                event -> event.registrar().register(command, "King of the Hill"));
+                event -> event.registrar().register(command, "King of the Hill", List.of("koth")));
     }
 
     // ── Building blocks ──

@@ -1,5 +1,5 @@
 # Español. Colores y formato con MiniMessage: https://docs.papermc.io/adventure/minimessage/format
-# El plugin rellena las <palabras entre ángulos>. Recarga con /koth reload
+# El plugin rellena las <palabras entre ángulos>. Recarga con /akoth reload
 
 prefix: "<gradient:#ff6b6b:#ffa500><bold>KOTH</bold></gradient> <dark_gray>»</dark_gray> "
 
@@ -90,23 +90,23 @@ day:
 help:
   player:
     - "<gold><bold>Comandos KOTH"
-    - " <gold>/koth</gold> <gray>Abrir el menú"
-    - " <gold>/koth next [arena]</gold> <gray>Cuándo empieza el próximo KOTH"
-    - " <gold>/koth stats</gold> <gray>Tus victorias"
-    - " <gold>/koth top [daily|weekly|total]</gold> <gray>Clasificación"
+    - " <gold>/akoth</gold> <gray>Abrir el menú"
+    - " <gold>/akoth next [arena]</gold> <gray>Cuándo empieza el próximo KOTH"
+    - " <gold>/akoth stats</gold> <gray>Tus victorias"
+    - " <gold>/akoth top [daily|weekly|total]</gold> <gray>Clasificación"
   admin:
     - "<gold><bold>Comandos de administración"
-    - " <gold>/koth admin</gold> <gray>Editar todo en un menú"
-    - " <gold>/koth wand</gold> <gray>Obtener la varita de selección"
-    - " <gold>/koth create [name]</gold> <gray>Crear una arena con tu selección"
-    - " <gold>/koth create [name] worldguard [region]</gold> <gray>Crearla con una región de WorldGuard"
-    - " <gold>/koth start|stop|pause|resume|delete [arena]"
-    - " <gold>/koth set time|score|grace|duration|mode|name|region|hologram [arena] ..."
-    - " <gold>/koth reward add|remove|clear|list [arena] ..."
-    - " <gold>/koth schedule add [day] [arena] [time]</gold> <dark_gray>|</dark_gray> <gold>remove|list"
-    - " <gold>/koth leaderboard place|remove [daily|weekly|total]"
-    - " <gold>/koth webhook test</gold> <gray>Enviar un mensaje de prueba a Discord"
-    - " <gold>/koth list</gold> <dark_gray>|</dark_gray> <gold>/koth reload"
+    - " <gold>/akoth admin</gold> <gray>Editar todo en un menú"
+    - " <gold>/akoth wand</gold> <gray>Obtener la varita de selección"
+    - " <gold>/akoth create [name]</gold> <gray>Crear una arena con tu selección"
+    - " <gold>/akoth create [name] worldguard [region]</gold> <gray>Crearla con una región de WorldGuard"
+    - " <gold>/akoth start|stop|pause|resume|delete [arena]"
+    - " <gold>/akoth set time|score|grace|duration|mode|name|region|hologram [arena] ..."
+    - " <gold>/akoth reward add|remove|clear|list [arena] ..."
+    - " <gold>/akoth schedule add [day] [arena] [time]</gold> <dark_gray>|</dark_gray> <gold>remove|list"
+    - " <gold>/akoth leaderboard place|remove [daily|weekly|total]"
+    - " <gold>/akoth webhook test</gold> <gray>Enviar un mensaje de prueba a Discord"
+    - " <gold>/akoth list</gold> <dark_gray>|</dark_gray> <gold>/akoth reload"
 
 wand:
   name: "<gold><bold>Varita KOTH"
@@ -117,10 +117,10 @@ wand:
 admin:
   wand-given: "<green>Marca dos esquinas opuestas de la colina con la varita. <gray>Clic izquierdo para la esquina 1, derecho para la 2. Basta con hacer clic en el suelo."
   position-set: "<green>Esquina <gold><pos></gold> fijada en <aqua><x>, <y>, <z></aqua>."
-  selection-incomplete: "<red>Primero selecciona dos esquinas en el mismo mundo con <gold>/koth wand</gold>."
+  selection-incomplete: "<red>Primero selecciona dos esquinas en el mismo mundo con <gold>/akoth wand</gold>."
   players-only: "<red>Solo los jugadores pueden usar este comando."
   invalid-choice: "<red>Elige una opción: <choices>"
-  arena-created: "<green>Arena <gold><arena></gold> creada. Edítala con <gold>/koth admin</gold>."
+  arena-created: "<green>Arena <gold><arena></gold> creada. Edítala con <gold>/akoth admin</gold>."
   arena-deleted: "<green>Arena <gold><arena></gold> eliminada."
   arena-exists: "<red>Ya existe una arena llamada <gold><arena></gold>."
   arena-not-found: "<red>No hay ninguna arena llamada <gold><arena></gold>."

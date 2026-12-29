@@ -49,7 +49,7 @@ public final class YamlFile {
             loaded.load(file);
         } catch (IOException | InvalidConfigurationException e) {
             plugin.getLogger().log(Level.SEVERE, "Could not read " + file.getName()
-                    + ", keeping the previous values. Fix this and run /koth reload: " + e.getMessage());
+                    + ", keeping the previous values. Fix this and run /akoth reload: " + e.getMessage());
             yaml.setDefaults(defaults);
             return false;
         }

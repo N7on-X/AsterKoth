@@ -1,4 +1,4 @@
-# Automatic starts. Easiest to edit in-game: /koth admin > Schedule
+# Automatic starts. Easiest to edit in-game: /akoth admin > Schedule
 # Format: DAY:HH:mm:arena
 #   DAY is MONDAY to SUNDAY, or DAILY. arena can be "random". Times use the timezone in config.yml.
 # Example:

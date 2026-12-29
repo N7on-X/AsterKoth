@@ -66,7 +66,7 @@ public final class ArenaManager {
             } catch (IOException | InvalidConfigurationException e) {
                 fileBroken = true;
                 plugin.getLogger().log(Level.SEVERE, "Could not read arenas.yml. It will not be changed until this"
-                        + " is fixed and /koth reload is run: " + e.getMessage());
+                        + " is fixed and /akoth reload is run: " + e.getMessage());
                 return false;
             }
         }
@@ -215,7 +215,7 @@ public final class ArenaManager {
 
     private void write() {
         if (fileBroken) {
-            plugin.getLogger().severe("Change not saved: arenas.yml has a syntax error. Fix it, then /koth reload.");
+            plugin.getLogger().severe("Change not saved: arenas.yml has a syntax error. Fix it, then /akoth reload.");
             return;
         }
         try {

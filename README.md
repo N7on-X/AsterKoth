@@ -8,7 +8,7 @@ AsterKoth is a fork of [VelKoth](https://github.com/Velmax-Studios/VelKoth) by V
 
 ## Features
 
-- **Menus** (`/koth` and `/koth admin`): edit arenas, rewards and the schedule without touching a file. Players see live and upcoming KOTHs, rewards and the leaderboard.
+- **Menus** (`/akoth` and `/akoth admin`): edit arenas, rewards and the schedule without touching a file. Players see live and upcoming KOTHs, rewards and the leaderboard.
 - **Fair captures**: the count belongs to one player and resets when they leave, die or disconnect. Enemies on the hill pause it.
 - **Discord webhooks**: start, winner, ended without a winner, and an "upcoming" reminder. Every message can be edited and can ping a role.
 - **Capture effects**: a coloured zone border, glowing and potion effects for the capturing player.
@@ -29,54 +29,56 @@ Optional: Vault with an economy plugin (money rewards), PlaceholderAPI, WorldGua
 
 ## Quick start
 
-1. `/koth wand`, then left-click one corner of the hill and right-click the opposite one. Clicking the floor is enough.
-2. `/koth create castle`
-3. `/koth admin` to set the capture time, rewards and schedule.
-4. `/koth start castle`
+1. `/akoth wand`, then left-click one corner of the hill and right-click the opposite one. Clicking the floor is enough.
+2. `/akoth create castle`
+3. `/akoth admin` to set the capture time, rewards and schedule.
+4. `/akoth start castle`
 
-To use a WorldGuard region instead: `/koth create castle worldguard <region>`. Its shape is copied, so if you edit the region later, delete the arena and create it again.
+To use a WorldGuard region instead: `/akoth create castle worldguard <region>`. Its shape is copied, so if you edit the region later, delete the arena and create it again.
 
 ### Discord
 
-In Discord, open the channel settings > Integrations > Webhooks > New Webhook > Copy URL. Paste it into `discord.webhook-url` in `config.yml`, set `discord.enabled: true`, then run `/koth reload` and `/koth webhook test`. Keep the URL secret: anyone who has it can post in your channel.
+In Discord, open the channel settings > Integrations > Webhooks > New Webhook > Copy URL. Paste it into `discord.webhook-url` in `config.yml`, set `discord.enabled: true`, then run `/akoth reload` and `/akoth webhook test`. Keep the URL secret: anyone who has it can post in your channel.
 
 ## Commands
+
+`/koth` works too, unless another plugin on your server already uses it.
 
 Players need `asterkoth.use` (everyone has it by default). Admin commands need `asterkoth.admin` (operators).
 
 | Command | What it does |
 | :--- | :--- |
-| `/koth` | Open the menu |
-| `/koth help` | List the commands |
-| `/koth next [arena]` | When the next KOTH starts |
-| `/koth stats` | Your wins |
-| `/koth top [daily\|weekly\|total]` | Leaderboard |
+| `/akoth` | Open the menu |
+| `/akoth help` | List the commands |
+| `/akoth next [arena]` | When the next KOTH starts |
+| `/akoth stats` | Your wins |
+| `/akoth top [daily\|weekly\|total]` | Leaderboard |
 
 | Admin command | What it does |
 | :--- | :--- |
-| `/koth admin` | Edit everything in a menu |
-| `/koth wand` | Get the selection wand |
-| `/koth create <name> [worldguard <region>]` | Create an arena |
-| `/koth delete <arena>` | Delete an arena |
-| `/koth start\|stop\|pause\|resume <arena>` | Control a KOTH |
-| `/koth list` | List arenas |
-| `/koth set time <arena> <seconds>` | Capture time |
-| `/koth set mode <arena> <capture\|score>` | Stay inside, or first to a number of points |
-| `/koth set score <arena> <points>` | Points needed in score mode |
-| `/koth set grace <arena> <seconds>` | How long a player may step out (0 = not at all) |
-| `/koth set duration <arena> <seconds>` | End with no winner after this long (0 = never) |
-| `/koth set name <arena> <text>` | Display name |
-| `/koth set region <arena>` | Use your wand selection as the new zone |
-| `/koth set hologram <arena> [reset\|<x> <y> <z>]` | Move the hologram |
-| `/koth reward add <arena> <reward>` | Add a reward |
-| `/koth reward list\|clear <arena>` | List or clear rewards |
-| `/koth reward remove <arena> <number>` | Remove a reward |
-| `/koth schedule add <day\|daily> <arena\|random> <HH:mm>` | Add a start time |
-| `/koth schedule list` | List start times |
-| `/koth schedule remove <number>` | Remove a start time |
-| `/koth leaderboard place\|remove <daily\|weekly\|total>` | Leaderboard hologram |
-| `/koth webhook test` | Send a Discord test message |
-| `/koth reload` | Reload the files (ends running KOTHs) |
+| `/akoth admin` | Edit everything in a menu |
+| `/akoth wand` | Get the selection wand |
+| `/akoth create <name> [worldguard <region>]` | Create an arena |
+| `/akoth delete <arena>` | Delete an arena |
+| `/akoth start\|stop\|pause\|resume <arena>` | Control a KOTH |
+| `/akoth list` | List arenas |
+| `/akoth set time <arena> <seconds>` | Capture time |
+| `/akoth set mode <arena> <capture\|score>` | Stay inside, or first to a number of points |
+| `/akoth set score <arena> <points>` | Points needed in score mode |
+| `/akoth set grace <arena> <seconds>` | How long a player may step out (0 = not at all) |
+| `/akoth set duration <arena> <seconds>` | End with no winner after this long (0 = never) |
+| `/akoth set name <arena> <text>` | Display name |
+| `/akoth set region <arena>` | Use your wand selection as the new zone |
+| `/akoth set hologram <arena> [reset\|<x> <y> <z>]` | Move the hologram |
+| `/akoth reward add <arena> <reward>` | Add a reward |
+| `/akoth reward list\|clear <arena>` | List or clear rewards |
+| `/akoth reward remove <arena> <number>` | Remove a reward |
+| `/akoth schedule add <day\|daily> <arena\|random> <HH:mm>` | Add a start time |
+| `/akoth schedule list` | List start times |
+| `/akoth schedule remove <number>` | Remove a start time |
+| `/akoth leaderboard place\|remove <daily\|weekly\|total>` | Leaderboard hologram |
+| `/akoth webhook test` | Send a Discord test message |
+| `/akoth reload` | Reload the files (ends running KOTHs) |
 
 ## Rewards
 
