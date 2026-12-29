@@ -22,6 +22,7 @@ import io.github.n7onx.asterkoth.manager.WandManager;
 import io.github.n7onx.asterkoth.scheduler.SchedulerManager;
 import io.github.n7onx.asterkoth.storage.DatabaseManager;
 import io.github.n7onx.asterkoth.team.TeamManager;
+import io.github.n7onx.asterkoth.update.Updater;
 import io.github.n7onx.asterkoth.util.Tasks;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -59,6 +60,7 @@ public final class AsterKothPlugin extends JavaPlugin {
     private TeamManager teamManager;
     private DiscordWebhook discord;
     private ChatPrompts prompts;
+    private Updater updater;
 
     @Override
     public void onEnable() {
@@ -81,6 +83,7 @@ public final class AsterKothPlugin extends JavaPlugin {
         schedulerManager = new SchedulerManager(this);
         discord = new DiscordWebhook(this);
         prompts = new ChatPrompts(this);
+        updater = new Updater(this, getFile());
         teamManager = new TeamManager(this);
         teamManager.loadHook();
 
@@ -109,6 +112,7 @@ public final class AsterKothPlugin extends JavaPlugin {
         holograms.removeAll();
         displayManager.getScoreboardManager().removeAll();
         statsManager.stop();
+        updater.stop();
         discord.shutdown();
         databaseManager.shutdown();
         instance = null;
@@ -144,6 +148,7 @@ public final class AsterKothPlugin extends JavaPlugin {
         schedulerManager.load();
         leaderboardHolograms.load();
         statsManager.start();
+        updater.start();
         return ok;
     }
 
@@ -184,6 +189,10 @@ public final class AsterKothPlugin extends JavaPlugin {
 
     public ZoneId timezone() {
         return timezone;
+    }
+
+    public Updater updater() {
+        return updater;
     }
 
     public DiscordWebhook discord() {

@@ -118,6 +118,7 @@ admin:
   wand-given: "<green>Klicke mit dem Stab auf zwei gegenüberliegende Ecken des Hügels. <gray>Linksklick für Ecke 1, Rechtsklick für Ecke 2. Den Boden anzuklicken reicht."
   position-set: "<green>Ecke <gold><pos></gold> gesetzt bei <aqua><x>, <y>, <z></aqua>."
   selection-incomplete: "<red>Wähle zuerst mit <gold>/akoth wand</gold> zwei Ecken in derselben Welt aus."
+  update-ready: "<green>AsterKoth <version> wurde heruntergeladen. <gray>Starte den Server neu, um es zu installieren."
   players-only: "<red>Nur Spieler können diesen Befehl nutzen."
   invalid-choice: "<red>Wähle eine Option: <choices>"
   arena-created: "<green>Arena <gold><arena></gold> erstellt. Bearbeite sie mit <gold>/akoth admin</gold>."

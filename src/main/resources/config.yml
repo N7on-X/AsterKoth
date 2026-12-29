@@ -4,6 +4,12 @@
 # Language file to use from the lang folder: en, es, de, or your own copy.
 language: en
 
+auto-update:
+  # Download new versions from github.com/N7on-X/AsterKoth. They are installed at the next restart.
+  enabled: true
+  # Minutes between checks, at least 10.
+  check-minutes: 30
+
 database:
   # SQLITE needs no setup. MYSQL lets several servers share one leaderboard.
   type: SQLITE

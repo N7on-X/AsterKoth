@@ -50,6 +50,7 @@ public final class PlayerListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         plugin.getDisplayManager().onJoin(event.getPlayer());
+        plugin.updater().remind(event.getPlayer());
     }
 
     @EventHandler

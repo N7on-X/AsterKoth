@@ -118,6 +118,7 @@ admin:
   wand-given: "<green>Marca dos esquinas opuestas de la colina con la varita. <gray>Clic izquierdo para la esquina 1, derecho para la 2. Basta con hacer clic en el suelo."
   position-set: "<green>Esquina <gold><pos></gold> fijada en <aqua><x>, <y>, <z></aqua>."
   selection-incomplete: "<red>Primero selecciona dos esquinas en el mismo mundo con <gold>/akoth wand</gold>."
+  update-ready: "<green>AsterKoth <version> está descargado. <gray>Reinicia el servidor para instalarlo."
   players-only: "<red>Solo los jugadores pueden usar este comando."
   invalid-choice: "<red>Elige una opción: <choices>"
   arena-created: "<green>Arena <gold><arena></gold> creada. Edítala con <gold>/akoth admin</gold>."

@@ -4,7 +4,8 @@ plugins {
 }
 
 group = property("group") as String
-version = property("version") as String
+// Released builds are numbered, so servers can tell which one is newer.
+version = (property("version") as String) + (System.getenv("BUILD_NUMBER")?.let { "-b$it" } ?: "")
 
 java {
     toolchain {

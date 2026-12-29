@@ -40,6 +40,10 @@ To use a WorldGuard region instead: `/akoth create castle worldguard <region>`. 
 
 In Discord, open the channel settings > Integrations > Webhooks > New Webhook > Copy URL. Paste it into `discord.webhook-url` in `config.yml`, set `discord.enabled: true`, then run `/akoth reload` and `/akoth webhook test`. Keep the URL secret: anyone who has it can post in your channel.
 
+## Updates
+
+Every change merged into `main` is published as a [release](https://github.com/N7on-X/AsterKoth/releases). Servers check for a new one at startup and every 30 minutes, download it, and install it at their next restart. Your settings are kept. To update by hand instead, set `auto-update.enabled: false` in `config.yml`.
+
 ## Commands
 
 `/koth` works too, unless another plugin on your server already uses it.

@@ -120,6 +120,7 @@ admin:
   wand-given: "<green>Click two opposite corners of the hill with the wand. <gray>Left-click for corner 1, right-click for corner 2. Clicking the floor is enough."
   position-set: "<green>Corner <gold><pos></gold> set at <aqua><x>, <y>, <z></aqua>."
   selection-incomplete: "<red>Select two corners in the same world first, using <gold>/akoth wand</gold>."
+  update-ready: "<green>AsterKoth <version> is downloaded. <gray>Restart the server to install it."
   players-only: "<red>Only players can use this command."
   invalid-choice: "<red>Choose one of: <choices>"
   arena-created: "<green>Arena <gold><arena></gold> created. Edit it with <gold>/akoth admin</gold>."
