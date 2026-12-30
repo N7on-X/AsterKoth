@@ -22,7 +22,14 @@ public class TeamManager {
      * Attempts to find and load a supported team plugin.
      */
     public void loadHook() {
-        if (Bukkit.getPluginManager().isPluginEnabled("BetterTeams")) {
+        if (Bukkit.getPluginManager().isPluginEnabled("AsterTeams")) {
+            try {
+                activeHook = new AsterTeamsHook();
+                plugin.getLogger().info("Hooked into AsterTeams for team support!");
+            } catch (ReflectiveOperationException e) {
+                plugin.getLogger().warning("This AsterTeams version is not supported: " + e.getMessage());
+            }
+        } else if (Bukkit.getPluginManager().isPluginEnabled("BetterTeams")) {
             activeHook = new BetterTeamsHook();
             plugin.getLogger().info("Hooked into BetterTeams for team support!");
         } else if (Bukkit.getPluginManager().isPluginEnabled("Factions")) {

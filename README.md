@@ -25,7 +25,7 @@ AsterKoth is a fork of [VelKoth](https://github.com/Velmax-Studios/VelKoth) by V
 - Paper or Folia **1.21.1 or newer**
 - Java 21 (Minecraft 26.1 and newer need Java 25)
 
-Optional: Vault with an economy plugin (money rewards), PlaceholderAPI, WorldGuard, TAB, and a team plugin: BetterTeams, Factions (UUID/Saber), GangsPlus, Guilds, KingdomsX, SuperiorSkyblock2, Towny, UltimateClans, Parties, AxParties or LandClaimPlugin. Teammates do not contest each other.
+Optional: Vault with an economy plugin (money rewards), PlaceholderAPI, WorldGuard, TAB, and a team plugin: AsterTeams, BetterTeams, Factions (UUID/Saber), GangsPlus, Guilds, KingdomsX, SuperiorSkyblock2, Towny, UltimateClans, Parties, AxParties or LandClaimPlugin. Teammates do not contest each other.
 
 ## Quick start
 

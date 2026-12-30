@@ -24,6 +24,9 @@ dependencies:
     TAB:
       load: BEFORE
       required: false
+    AsterTeams:
+      load: BEFORE
+      required: false
     BetterTeams:
       load: BEFORE
       required: false
